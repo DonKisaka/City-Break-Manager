@@ -36,15 +36,18 @@ public class TripsService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
-        if (trip.getCity().getId() != null) {
-            City city = cityRepository.findByIdAndUserId(trip.getCity().getId(), userId)
-                    .orElseThrow(() -> new IllegalArgumentException("City not found for this user"));
-            trip.setCity(city);
+        if (trip.getCity().getId() == null) {
+            throw new IllegalArgumentException("City id cannot be null");
         }
+
+       City city = cityRepository.findByIdAndUserId(trip.getCity().getId(), userId)
+                       .orElseThrow(() -> new IllegalArgumentException("City not found for this user"));
 
         if (trip.getStartDate().isAfter(trip.getEndDate())) {
             throw new IllegalArgumentException("Start date cannot be after end date");
         }
+
+        trip.setCity(city);
 
         trip.setUser(user);
         return tripRepository.save(trip);

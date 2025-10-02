@@ -62,6 +62,8 @@ public class AuthenticationService {
 
             User user = userRepository.findByEmail(input.email()).orElseThrow(() -> new RuntimeException("User not found"));
 
+            user.setEnabled(true);
+
             String jwtToken = jwtService.generateToken(user);
 
             return new AuthenticationResponseDto(jwtToken, user.getUsername(), user.getEmail());

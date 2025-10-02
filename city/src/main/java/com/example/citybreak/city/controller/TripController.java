@@ -49,6 +49,8 @@ public class TripController {
             return ResponseEntity.status(HttpStatus.CREATED).body(createdTrip);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 

@@ -14,6 +14,4 @@ public interface CityRepository extends JpaRepository<City, Long> {
     List<City> findByUserId(Long userId);
     boolean existsByNameAndUserId(String name, Long userId);
     Optional<City> findByIdAndUserId(Long id, Long userId);
-
-    Long user(User user);
 }
